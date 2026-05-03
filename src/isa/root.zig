@@ -1,0 +1,15 @@
+pub const rv32i = @import("rv32i.zig");
+
+pub const bits = rv32i.bits;
+pub const inst = rv32i.inst;
+pub const disasm = rv32i.disasm;
+
+pub const Word = rv32i.Word;
+pub const Inst = rv32i.Inst;
+pub const Opcode = rv32i.Opcode;
+
+pub const Reg = rv32i.Reg;
+pub const RType = rv32i.RType;
+pub const Instruction = rv32i.Instruction;
+
+pub const decode = rv32i.decode;
