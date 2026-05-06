@@ -10,6 +10,12 @@ pub const Opcode = rv32i.Opcode;
 
 pub const Reg = rv32i.Reg;
 pub const RType = rv32i.RType;
+pub const IType = rv32i.IType;
+pub const SType = rv32i.SType;
+pub const BType = rv32i.BType;
+pub const UType = rv32i.UType;
+pub const JType = rv32i.JType;
+pub const FenceType = rv32i.FenceType;
 pub const Instruction = rv32i.Instruction;
 
 pub const decode = rv32i.decode;

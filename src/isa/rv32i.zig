@@ -8,6 +8,12 @@ pub const Opcode = bits.Opcode;
 
 pub const Reg = inst.Reg;
 pub const RType = inst.RType;
+pub const IType = inst.IType;
+pub const SType = inst.SType;
+pub const BType = inst.BType;
+pub const UType = inst.UType;
+pub const JType = inst.JType;
+pub const FenceType = inst.FenceType;
 pub const Instruction = inst.Instruction;
 
 pub const decode = @import("decode.zig").decode;
