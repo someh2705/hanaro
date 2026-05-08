@@ -171,13 +171,34 @@ fn decodeMiscMem(raw: bits.Word) inst.Instruction {
 }
 
 fn decodeSystem(raw: bits.Word) inst.Instruction {
-    if (bits.funct3(raw) != 0 or bits.rd(raw) != 0 or bits.rs1(raw) != 0) {
+    if (bits.funct3(raw) != 0) {
+        return switch (bits.funct3(raw)) {
+            0b001, 0b010, 0b011, 0b101, 0b110, 0b111 => .{ .csr = .{
+                .op = switch (bits.funct3(raw)) {
+                    0b001 => .csrrw,
+                    0b010 => .csrrs,
+                    0b011 => .csrrc,
+                    0b101 => .csrrwi,
+                    0b110 => .csrrsi,
+                    0b111 => .csrrci,
+                    else => unreachable,
+                },
+                .rd = bits.rd(raw),
+                .rs1 = bits.rs1(raw),
+                .csr = bits.imm12(raw),
+            } },
+            else => .{ .illegal = raw },
+        };
+    }
+
+    if (bits.rd(raw) != 0 or bits.rs1(raw) != 0) {
         return .{ .illegal = raw };
     }
 
     return switch (bits.imm12(raw)) {
         0 => .ecall,
         1 => .ebreak,
+        0x302 => .mret,
         else => .{ .illegal = raw },
     };
 }

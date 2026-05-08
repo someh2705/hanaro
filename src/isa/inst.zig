@@ -40,6 +40,22 @@ pub const FenceType = struct {
     succ: u4,
 };
 
+pub const CsrOp = enum {
+    csrrw,
+    csrrs,
+    csrrc,
+    csrrwi,
+    csrrsi,
+    csrrci,
+};
+
+pub const CsrType = struct {
+    op: CsrOp,
+    rd: Reg,
+    rs1: Reg,
+    csr: u12,
+};
+
 pub const Instruction = union(enum) {
     // zig fmt: off
     lui:   UType,
@@ -91,6 +107,8 @@ pub const Instruction = union(enum) {
 
     ecall,
     ebreak,
+    mret,
+    csr: CsrType,
 
     illegal: u32,
     // zig fmt: on

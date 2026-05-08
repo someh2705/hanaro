@@ -37,6 +37,8 @@ pub fn format(writer: *std.Io.Writer, instruction: inst.Instruction) Error!void 
         },
         .fence_i => try writer.writeAll("fence.i"),
         .ecall, .ebreak => try writer.writeAll(@tagName(instruction)),
+        .mret => try writer.writeAll("mret"),
+        .csr => |c| try writer.print("{s} x{}, 0x{x}, x{}", .{ @tagName(c.op), c.rd, c.csr, c.rs1 }),
         .illegal => |raw| try writer.print(".word 0x{x:0>8}", .{raw}),
     }
 }

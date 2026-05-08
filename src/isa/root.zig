@@ -16,6 +16,8 @@ pub const BType = rv32i.BType;
 pub const UType = rv32i.UType;
 pub const JType = rv32i.JType;
 pub const FenceType = rv32i.FenceType;
+pub const CsrOp = rv32i.CsrOp;
+pub const CsrType = rv32i.CsrType;
 pub const Instruction = rv32i.Instruction;
 
 pub const decode = rv32i.decode;

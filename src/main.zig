@@ -2,7 +2,9 @@ const std = @import("std");
 const hanaro = @import("hanaro");
 
 pub fn main(init: std.process.Init) !void {
-    var memory = hanaro.Memory.init();
+    var memory = try hanaro.Memory.init(256, 0, std.heap.page_allocator);
+    defer memory.deinit();
+
     try hanaro.hex.load(&memory, @embedFile("program.hex"));
 
     var cpu = hanaro.Cpu.init(&memory);
