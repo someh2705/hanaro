@@ -1,4 +1,5 @@
 pub const rv32i = @import("rv32i.zig");
+pub const encoding = @import("encoding.zig");
 
 pub const bits = rv32i.bits;
 pub const inst = rv32i.inst;

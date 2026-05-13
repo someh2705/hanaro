@@ -1,6 +1,7 @@
 pub const bits = @import("bits.zig");
 pub const inst = @import("inst.zig");
 pub const disasm = @import("disasm.zig");
+pub const encoding = @import("encoding.zig");
 
 pub const Word = bits.Word;
 pub const Inst = bits.Inst;

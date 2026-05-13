@@ -137,7 +137,7 @@ pub fn readReg(self: *const Cpu, reg: inst.Reg) u32 {
     return self.regs[regIdx(reg)];
 }
 
-fn writeReg(self: *Cpu, reg: inst.Reg, value: u32) void {
+pub fn writeReg(self: *Cpu, reg: inst.Reg, value: u32) void {
     if (reg == 0) return;
     self.regs[regIdx(reg)] = value;
 }

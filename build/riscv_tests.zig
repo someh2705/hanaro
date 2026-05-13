@@ -1,6 +1,11 @@
 const std = @import("std");
 
 pub fn addTests(b: *std.Build, optimize: std.builtin.OptimizeMode) void {
+    const test_step = b.step("test", "Run riscv-tests ISA conformance suite");
+    addTestsTo(b, optimize, test_step);
+}
+
+pub fn addTestsTo(b: *std.Build, optimize: std.builtin.OptimizeMode, test_step: *std.Build.Step) void {
     const suite_name = b.option([]const u8, "riscv-suite", "riscv-tests ISA suite to run, such as rv32ui or rv64ui") orelse "rv32ui";
     const filter = b.option([]const u8, "riscv-test", "riscv-tests case name(s) to run, such as add or add,sub") orelse "all";
 
@@ -25,10 +30,6 @@ pub fn addTests(b: *std.Build, optimize: std.builtin.OptimizeMode) void {
         suite_run.addArtifactArg(elf);
     }
 
-    const test_step = b.step("test", if (usesAllTests(filter))
-        b.fmt("Run riscv-tests {s} ISA conformance suite", .{suite.name})
-    else
-        b.fmt("Run selected riscv-tests {s} cases: {s}", .{ suite.name, filter }));
     test_step.dependOn(&suite_run.step);
 }
 

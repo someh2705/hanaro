@@ -1,5 +1,6 @@
 const std = @import("std");
 const riscv_tests = @import("build/riscv_tests.zig");
+const ziglet_build = @import("build/ziglet.zig");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
@@ -34,5 +35,8 @@ pub fn build(b: *std.Build) void {
     const run_step = b.step("run", "Run the app");
     run_step.dependOn(&run_cmd.step);
 
-    riscv_tests.addTests(b, optimize);
+    const test_step = b.step("test", "Run all tests");
+
+    ziglet_build.addToBuild(b, target, optimize, hanaro_mod, test_step);
+    riscv_tests.addTestsTo(b, optimize, test_step);
 }

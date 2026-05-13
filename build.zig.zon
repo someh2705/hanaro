@@ -14,10 +14,16 @@
             .hash = "N-V-__8AAP1vAwCkMi7WeDBeCxr0-9fXdAEspHVdCNSxFfki",
             .lazy = true,
         },
+        .chibi_scheme = .{
+            .url = "https://github.com/ashinn/chibi-scheme/archive/97faa0bf2d123c558d7ab79216906567c44cb03c.tar.gz",
+            .hash = "N-V-__8AAIT1WAAMIJMgYsOl3QmqQgrLmHVpNoNbzfoeTtRd",
+            .lazy = true,
+        },
     },
     .paths = .{
         "build.zig",
         "build.zig.zon",
         "src",
+        "test",
     },
 }
